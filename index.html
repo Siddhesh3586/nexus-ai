@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS AI — Autonomous Website Backend Agent</title>
+<meta name="description" content="NEXUS AI: natural-language backend agent with planning, permission checks, approval center, verification and audit logs for products, orders, payments and infrastructure.">
+<meta property="og:title" content="NEXUS AI — Autonomous Backend Agent"><meta property="og:description" content="Command your backend in plain language. Plan → approve → execute → verify → audit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b0d'/%3E%3Cpath d='M18 46V18l28 28V18' stroke='%232ee6a8' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="grid-bg" aria-hidden="true"></div>
+<header class="top"><div class="brand"><span class="logo">N</span><div><strong>NEXUS AI</strong><small>Autonomous Backend Agent</small></div></div>
+<div class="status"><span class="pulse"></span><span id="agentStatus">Agent online · Phase 1 local engine</span></div></header>
+
+<section class="setup" role="note">⚠ <b>Honest setup state:</b> Phase 1 runs a real agent engine in your browser against clearly-labelled <b>DEMO DATA</b> (localStorage). Real Supabase / Cloudflare Worker / Razorpay / LLM control needs your accounts &amp; server-side keys — backend code (<code>worker.js</code>, <code>schema.sql</code>) is in the repo, nothing is faked as connected.</section>
+
+<main>
+<section class="hero reveal"><p class="eyebrow">UNDERSTAND → PLAN → PERMISSION → EXECUTE → VERIFY → AUDIT → REPORT</p>
+<h1>Command your backend.<br><em>NEXUS executes — safely.</em></h1>
+<p class="sub">Products, orders, payments, database, API health, security &amp; analytics — in English or Hinglish. Destructive actions wait in the Approval Center. Every result is verified and audit-logged.</p>
+<div class="stats" id="statCards"></div></section>
+
+<section class="layout">
+<div class="panel chat reveal"><div class="panel-h"><h2>🤖 Agent Command Center</h2><button class="ghost" id="resetBtn">Reset demo data</button></div>
+<div id="chatLog" class="chatlog" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form id="cmdForm" class="cmd"><input id="cmdInput" autocomplete="off" placeholder='Try: add product Wireless Earbuds price 1499 stock 40' aria-label="Agent command"><button>Execute ▸</button></form>
+<p class="hint">Try: <code>revenue report</code> · <code>failed payments</code> · <code>order 1002 ko shipped karo</code> · <code>security scan</code> · <code>api health check</code> · <code>help</code></p></div>
+
+<aside class="side">
+<div class="panel reveal"><div class="panel-h"><h2>🛡️ Approval Center</h2><span class="badge" id="approvalCount">0</span></div><div id="approvals"></div></div>
+<div class="panel reveal"><div class="panel-h"><h2>🚨 Security Alerts</h2></div><div id="alerts"></div></div>
+<div class="panel reveal"><div class="panel-h"><h2>🌐 API Health</h2><button class="ghost" id="pingBtn">Ping now</button></div><div id="health"></div></div>
+</aside></section>
+
+<section class="grid2">
+<div class="panel reveal"><div class="panel-h"><h2>📦 Products <small class="demo">DEMO DATA</small></h2></div><div class="tablewrap"><table id="productsTable"></table></div></div>
+<div class="panel reveal"><div class="panel-h"><h2>🧾 Orders <small class="demo">DEMO DATA</small></h2></div><div class="tablewrap"><table id="ordersTable"></table></div></div>
+<div class="panel reveal"><div class="panel-h"><h2>💳 Payments <small class="demo">DEMO DATA</small></h2></div><div class="tablewrap"><table id="paymentsTable"></table></div></div>
+<div class="panel reveal"><div class="panel-h"><h2>📜 Audit Log</h2></div><div id="auditLog" class="audit"></div></div>
+</section>
+
+<section class="panel reveal"><h2>🏗️ Architecture &amp; Phases</h2><div class="arch">
+<div><b>Phase 1 · Live now</b><p>In-browser agent: parser, planner, permission gate, approval queue, verification, audit log, real API pings.</p></div>
+<div><b>Phase 2 · Backend</b><p><code>worker.js</code> Cloudflare Worker: LLM tool-calling, Supabase REST (service key server-only), Razorpay webhook HMAC verify.</p></div>
+<div><b>Phase 3 · Production</b><p>Supabase Auth + RBAC, RLS schema in <code>schema.sql</code>, scheduled monitoring, backups before destructive ops.</p></div>
+</div></section>
+</main>
+<footer>NEXUS AI · Built by <a href="https://siddhesh3586.github.io/">Siddhesh Mahadik</a> · <a href="https://github.com/Siddhesh3586/nexus-ai">GitHub repo</a> · Demo data stays in your browser</footer>
+<script src="app.js"></script></body></html>
